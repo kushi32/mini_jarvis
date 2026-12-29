@@ -59,11 +59,16 @@ def play_music(query=None):
         webbrowser.open("https://open.spotify.com/search/" +
                         urllib.parse.quote(query or ""))
         return
-    # give the app a moment to load, then start playback
+    # Direct track links open the track page but do not autoplay.
+    # The media key would resume the old song, so press Space in the
+    # focused Spotify window instead, which plays the opened track.
     def press_play():
-        time.sleep(2.5)
+        time.sleep(3)
         try:
-            _media_key()
+            import ctypes
+            VK_SPACE = 0x20
+            ctypes.windll.user32.keybd_event(VK_SPACE, 0, 0, 0)
+            ctypes.windll.user32.keybd_event(VK_SPACE, 0, 2, 0)
         except Exception:
             pass
     threading.Thread(target=press_play, daemon=True).start()
