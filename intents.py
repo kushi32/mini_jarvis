@@ -7,8 +7,8 @@ rather than a guess; the unknown log later shows what to teach it next.
 
 INTENTS = {
     "study_mode": ["study mode", "start studying", "focus mode"],
-    "play_music": ["play music", "play song", "music on"],
-    "pause": ["pause", "stop music"],
+    "play_music": ["play music", "play some music", "play song", "play a song", "music on"],
+    "pause": ["pause", "stop music", "stop the music"],
     "timer": ["remind me", "set a timer", "timer"],
 }
 
