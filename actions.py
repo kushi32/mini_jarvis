@@ -74,7 +74,8 @@ def search_spotify(query):
         items = results["tracks"]["items"]
         if items:
             return items[0]["uri"] + "#0:0.01"
-    except Exception:
+    except Exception as error:
+        print(f'Spotify search failed: {error}')
         return None
     return None
 
@@ -98,6 +99,25 @@ def play_music(query=None):
         webbrowser.open("https://open.spotify.com/search/" +
                         urllib.parse.quote(query or ""))
         return
+
+    if query and "search:" in target:
+        # No API result: Spotify shows search results with a big green
+        # play button on the top result. Click it after it loads.
+        def click_top_result():
+            time.sleep(3)
+            try:
+                import ctypes
+                user32 = ctypes.windll.user32
+                width = user32.GetSystemMetrics(0)
+                height = user32.GetSystemMetrics(1)
+                x = int(width * 0.53)
+                y = int(height * 0.27)
+                user32.SetCursorPos(x, y)
+                user32.mouse_event(0x0002, 0, 0, 0, 0)  # left down
+                user32.mouse_event(0x0004, 0, 0, 0, 0)  # left up
+            except Exception:
+                pass
+        threading.Thread(target=click_top_result, daemon=True).start()
 
 
 def pause():
