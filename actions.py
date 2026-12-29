@@ -11,8 +11,18 @@ import webbrowser
 
 
 def study_mode():
+    # study-streak is a separate repo, usually cloned next to this one
+    candidates = [
+        os.path.join("..", "study-streak", "study_streak.py"),
+        "study_streak.py",
+    ]
+    script = next((c for c in candidates if os.path.exists(c)), None)
+    if script is None:
+        print("study-streak not found. Clone it next to mini_jarvis:")
+        print("git clone https://github.com/kushi32/study-streak.git")
+        return
     subprocess.Popen(
-        ["python", "study_streak.py", "start", "--subject", "RB2203"]
+        ["python", script, "start", "--subject", "RB2203"]
     )
 
 
