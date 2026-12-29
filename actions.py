@@ -9,7 +9,10 @@ import os
 import subprocess
 import threading
 import time
+import base64
+import json
 import urllib.parse
+import urllib.request
 import webbrowser
 
 
@@ -43,10 +46,46 @@ KNOWN_TRACKS = {
 }
 
 
+def search_spotify(query):
+    """Find a track URI for any song name via Spotify search API.
+
+    Needs free Spotify developer credentials in environment variables
+    SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET. Returns None if
+    credentials are missing or nothing is found.
+    """
+    client_id = os.environ.get("SPOTIFY_CLIENT_ID")
+    secret = os.environ.get("SPOTIFY_CLIENT_SECRET")
+    if not client_id or not secret:
+        return None
+    try:
+        auth = base64.b64encode(f"{client_id}:{secret}".encode()).decode()
+        token_req = urllib.request.Request(
+            "https://accounts.spotify.com/api/token",
+            data=b"grant_type=client_credentials",
+            headers={"Authorization": f"Basic {auth}"},
+        )
+        token = json.load(urllib.request.urlopen(token_req, timeout=10))
+        search_req = urllib.request.Request(
+            "https://api.spotify.com/v1/search?type=track&limit=1&q="
+            + urllib.parse.quote(query),
+            headers={"Authorization": f"Bearer {token['access_token']}"},
+        )
+        results = json.load(urllib.request.urlopen(search_req, timeout=10))
+        items = results["tracks"]["items"]
+        if items:
+            return items[0]["uri"] + "#0:0.01"
+    except Exception:
+        return None
+    return None
+
+
 def play_music(query=None):
     """Open Spotify, play the named song if known, else search."""
     if query and query in KNOWN_TRACKS:
         target = KNOWN_TRACKS[query]
+        print(f"Playing: {query}")
+    elif query and search_spotify(query):
+        target = search_spotify(query)
         print(f"Playing: {query}")
     elif query:
         target = "spotify:search:" + urllib.parse.quote(query)
