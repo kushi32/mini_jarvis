@@ -7,6 +7,8 @@ guesses when actions are real.
 
 import os
 import subprocess
+import threading
+import time
 import webbrowser
 
 
@@ -36,9 +38,41 @@ def play_music():
         webbrowser.open("https://open.spotify.com")
 
 
+def pause():
+    # Windows media play/pause key, works with Spotify app
+    try:
+        import ctypes
+        VK_MEDIA_PLAY_PAUSE = 0xB3
+        ctypes.windll.user32.keybd_event(VK_MEDIA_PLAY_PAUSE, 0, 0, 0)
+        ctypes.windll.user32.keybd_event(VK_MEDIA_PLAY_PAUSE, 0, 2, 0)
+    except Exception:
+        print("Pause only works on Windows.")
+
+
+def timer():
+    minutes = input("Timer minutes: ").strip()
+    try:
+        seconds = float(minutes) * 60
+    except ValueError:
+        print("Not a number, timer cancelled.")
+        return
+    def ring():
+        time.sleep(seconds)
+        print("\nTimer done!")
+        try:
+            import winsound
+            winsound.Beep(880, 600)
+        except Exception:
+            pass
+    threading.Thread(target=ring, daemon=True).start()
+    print(f"Timer set for {minutes} minutes.")
+
+
 ACTIONS = {
     "study_mode": study_mode,
     "play_music": play_music,
+    "pause": pause,
+    "timer": timer,
 }
 
 NEEDS_CONFIRM = {"shutdown", "delete_files"}
