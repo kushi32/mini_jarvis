@@ -36,9 +36,19 @@ def _media_key():
     ctypes.windll.user32.keybd_event(VK_MEDIA_PLAY_PAUSE, 0, 2, 0)
 
 
+# Known songs open by direct track URI, which starts that exact
+# track. Search pages only show results and play whatever was on.
+KNOWN_TRACKS = {
+    "magale": "spotify:track:0sMveuaRdkEHZpCHpCAhvt",
+}
+
+
 def play_music(query=None):
-    """Open Spotify, search the song if named, then press play."""
-    if query:
+    """Open Spotify, play the named song if known, else search."""
+    if query and query in KNOWN_TRACKS:
+        target = KNOWN_TRACKS[query]
+        print(f"Playing: {query}")
+    elif query:
         target = "spotify:search:" + urllib.parse.quote(query)
         print(f"Playing: {query}")
     else:

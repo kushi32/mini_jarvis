@@ -15,6 +15,14 @@ INTENTS = {
     "timer": ["remind me", "set a timer", "timer"],
 }
 
+# Whisper mishearings of known songs, corrected before searching.
+# Add entries here when the log shows a repeat mishearing.
+SONG_ALIASES = {
+    "muggly": "magale",
+    "empathy": "magale",
+    "magale": "magale",
+}
+
 # words that are not part of a song name
 _FILLER = {"some", "a", "the", "music", "song", "please", "jarvis"}
 
@@ -25,7 +33,10 @@ def _song_query(text):
         return None
     words = [w.strip(".,!?") for w in match.group(1).split()]
     words = [w for w in words if w and w not in _FILLER]
-    return " ".join(words) or None
+    query = " ".join(words) or None
+    if query:
+        query = SONG_ALIASES.get(query, query)
+    return query
 
 
 def _duration_seconds(text):
