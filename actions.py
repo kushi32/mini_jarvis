@@ -39,7 +39,7 @@ def _media_key():
 # Known songs open by direct track URI, which starts that exact
 # track. Search pages only show results and play whatever was on.
 KNOWN_TRACKS = {
-    "magale": "spotify:track:0sMveuaRdkEHZpCHpCAhvt",
+    "magale": "spotify:track:0sMveuaRdkEHZpCHpCAhvt#0:0.01",
 }
 
 
@@ -59,19 +59,6 @@ def play_music(query=None):
         webbrowser.open("https://open.spotify.com/search/" +
                         urllib.parse.quote(query or ""))
         return
-    # Direct track links open the track page but do not autoplay.
-    # The media key would resume the old song, so press Space in the
-    # focused Spotify window instead, which plays the opened track.
-    def press_play():
-        time.sleep(3)
-        try:
-            import ctypes
-            VK_SPACE = 0x20
-            ctypes.windll.user32.keybd_event(VK_SPACE, 0, 0, 0)
-            ctypes.windll.user32.keybd_event(VK_SPACE, 0, 2, 0)
-        except Exception:
-            pass
-    threading.Thread(target=press_play, daemon=True).start()
 
 
 def pause():
