@@ -5,6 +5,7 @@ confirmation gate first. Unknown intents do nothing - Jarvis never
 guesses when actions are real.
 """
 
+import os
 import subprocess
 import webbrowser
 
@@ -16,7 +17,13 @@ def study_mode():
 
 
 def play_music():
-    webbrowser.open("https://open.spotify.com")
+    # "spotify:" is the desktop app's own protocol, so Windows opens
+    # the app instead of the browser. Fall back to the web player
+    # on systems without os.startfile or the app installed.
+    try:
+        os.startfile("spotify:")
+    except (AttributeError, OSError):
+        webbrowser.open("https://open.spotify.com")
 
 
 ACTIONS = {
