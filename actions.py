@@ -9,6 +9,7 @@ import os
 import subprocess
 import threading
 import time
+import urllib.parse
 import webbrowser
 
 
@@ -28,36 +29,54 @@ def study_mode():
     )
 
 
-def play_music():
-    # "spotify:" is the desktop app's own protocol, so Windows opens
-    # the app instead of the browser. Fall back to the web player
-    # on systems without os.startfile or the app installed.
+def _media_key():
+    import ctypes
+    VK_MEDIA_PLAY_PAUSE = 0xB3
+    ctypes.windll.user32.keybd_event(VK_MEDIA_PLAY_PAUSE, 0, 0, 0)
+    ctypes.windll.user32.keybd_event(VK_MEDIA_PLAY_PAUSE, 0, 2, 0)
+
+
+def play_music(query=None):
+    """Open Spotify, search the song if named, then press play."""
+    if query:
+        target = "spotify:search:" + urllib.parse.quote(query)
+        print(f"Playing: {query}")
+    else:
+        target = "spotify:"
     try:
-        os.startfile("spotify:")
+        os.startfile(target)
     except (AttributeError, OSError):
-        webbrowser.open("https://open.spotify.com")
+        webbrowser.open("https://open.spotify.com/search/" +
+                        urllib.parse.quote(query or ""))
+        return
+    # give the app a moment to load, then start playback
+    def press_play():
+        time.sleep(2.5)
+        try:
+            _media_key()
+        except Exception:
+            pass
+    threading.Thread(target=press_play, daemon=True).start()
 
 
 def pause():
     # Windows media play/pause key, works with Spotify app
     try:
-        import ctypes
-        VK_MEDIA_PLAY_PAUSE = 0xB3
-        ctypes.windll.user32.keybd_event(VK_MEDIA_PLAY_PAUSE, 0, 0, 0)
-        ctypes.windll.user32.keybd_event(VK_MEDIA_PLAY_PAUSE, 0, 2, 0)
+        _media_key()
     except Exception:
         print("Pause only works on Windows.")
 
 
-def timer():
-    minutes = input("Timer minutes: ").strip()
-    try:
-        seconds = float(minutes) * 60
-    except ValueError:
-        print("Not a number, timer cancelled.")
-        return
+def timer(duration_seconds=None):
+    if duration_seconds is None:
+        minutes = input("Timer minutes: ").strip()
+        try:
+            duration_seconds = float(minutes) * 60
+        except ValueError:
+            print("Not a number, timer cancelled.")
+            return
     def ring():
-        time.sleep(seconds)
+        time.sleep(duration_seconds)
         print("\nTimer done!")
         try:
             import winsound
@@ -65,7 +84,7 @@ def timer():
         except Exception:
             pass
     threading.Thread(target=ring, daemon=True).start()
-    print(f"Timer set for {minutes} minutes.")
+    print(f"Timer set for {duration_seconds:g} seconds.")
 
 
 ACTIONS = {
@@ -78,7 +97,7 @@ ACTIONS = {
 NEEDS_CONFIRM = {"shutdown", "delete_files"}
 
 
-def run(intent, actions=None, confirm=input):
+def run(intent, actions=None, confirm=input, slots=None):
     """Run the action for an intent, asking first if it is destructive."""
     actions = ACTIONS if actions is None else actions
     if intent in NEEDS_CONFIRM:
@@ -88,5 +107,5 @@ def run(intent, actions=None, confirm=input):
     action = actions.get(intent)
     if action is None:
         return "unknown, doing nothing"
-    action()
+    action(**(slots or {}))
     return f"done: {intent}"

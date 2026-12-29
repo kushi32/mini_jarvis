@@ -17,8 +17,11 @@ def main():
         if text == "report":
             print(report(load_log()))
             continue
-        intent = parse(command)["intent"]
-        print(run(intent))
+        parsed = parse(command)
+        intent = parsed["intent"]
+        slots = {k: v for k, v in parsed.items()
+                 if k not in {"intent", "raw"} and v is not None}
+        print(run(intent, slots=slots))
         answer = input("Was that right? y/n: ").strip().lower()
         log_command(command, intent, answer == "y")
 

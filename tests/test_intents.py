@@ -31,3 +31,23 @@ def test_unknown_does_not_guess():
 
 def test_raw_is_kept():
     assert parse("  Play Song  ")["raw"] == "play song"
+
+
+def test_play_named_song_extracts_query():
+    result = parse("play magale")
+    assert result["intent"] == "play_music"
+    assert result["query"] == "magale"
+
+
+def test_play_music_has_no_query():
+    assert parse("play some music")["query"] is None
+
+
+def test_timer_seconds_slot():
+    result = parse("timer 10 seconds")
+    assert result["intent"] == "timer"
+    assert result["duration_seconds"] == 10
+
+
+def test_timer_minutes_slot():
+    assert parse("set a timer for 5 minutes")["duration_seconds"] == 300

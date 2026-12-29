@@ -3,8 +3,8 @@ from actions import run
 
 def fake_actions(calls):
     return {
-        "study_mode": lambda: calls.append("study_mode"),
-        "shutdown": lambda: calls.append("shutdown"),
+        "study_mode": lambda **kw: calls.append("study_mode"),
+        "shutdown": lambda **kw: calls.append("shutdown"),
     }
 
 
