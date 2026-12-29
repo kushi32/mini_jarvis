@@ -1,3 +1,6 @@
 # Optional, only for voice input (Phase 3). Core runs without these.
 faster-whisper
 sounddevice
+# Optional, only for camera gestures (Phase 4 plumbing)
+mediapipe
+opencv-python
