@@ -1,0 +1,3 @@
+# Optional, only for voice input (Phase 3). Core runs without these.
+faster-whisper
+sounddevice
