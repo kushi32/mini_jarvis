@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="190" viewBox="0 0 800 190">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#241b52"/><stop offset="0.55" stop-color="#4b3a8f"/><stop offset="1" stop-color="#8f7fd6"/></linearGradient></defs>
+<rect width="800" height="190" rx="18" fill="url(#bg)"/>
+<path d="M166 177 L167.4 179.6 L170 181 L167.4 182.4 L166 185 L164.6 182.4 L162 181 L164.6 179.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" repeatCount="indefinite"/></path>
+<path d="M582 173 L583.4 175.6 L586 177 L583.4 178.4 L582 181 L580.6 178.4 L578 177 L580.6 175.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" repeatCount="indefinite"/></path>
+<path d="M314 163 L315.05 164.95 L317 166 L315.05 167.05 L314 169 L312.95 167.05 L311 166 L312.95 164.95 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.7s" repeatCount="indefinite"/></path>
+<path d="M59 139 L60.4 141.6 L63 143 L60.4 144.4 L59 147 L57.6 144.4 L55 143 L57.6 141.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" repeatCount="indefinite"/></path>
+<path d="M547 51 L548.4 53.6 L551 55 L548.4 56.4 L547 59 L545.6 56.4 L543 55 L545.6 53.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="3.1s" repeatCount="indefinite"/></path>
+<path d="M467 62 L468.4 64.6 L471 66 L468.4 67.4 L467 70 L465.6 67.4 L463 66 L465.6 64.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.0s" repeatCount="indefinite"/></path>
+<path d="M69 51 L70.4 53.6 L73 55 L70.4 56.4 L69 59 L67.6 56.4 L65 55 L67.6 53.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.7s" repeatCount="indefinite"/></path>
+<path d="M528 60 L529.4 62.6 L532 64 L529.4 65.4 L528 68 L526.6 65.4 L524 64 L526.6 62.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.6s" repeatCount="indefinite"/></path>
+<path d="M163 129 L164.4 131.6 L167 133 L164.4 134.4 L163 137 L161.6 134.4 L159 133 L161.6 131.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" repeatCount="indefinite"/></path>
+<path d="M505 177 L505.7 178.3 L507 179 L505.7 179.7 L505 181 L504.3 179.7 L503 179 L504.3 178.3 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" repeatCount="indefinite"/></path>
+<path d="M109 90 L110.05 91.95 L112 93 L110.05 94.05 L109 96 L107.95 94.05 L106 93 L107.95 91.95 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.9s" repeatCount="indefinite"/></path>
+<path d="M537 113 L538.4 115.6 L541 117 L538.4 118.4 L537 121 L535.6 118.4 L533 117 L535.6 115.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" repeatCount="indefinite"/></path>
+<path d="M422 40 L422.7 41.3 L424 42 L422.7 42.7 L422 44 L421.3 42.7 L420 42 L421.3 41.3 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" repeatCount="indefinite"/></path>
+<path d="M88 156 L88.7 157.3 L90 158 L88.7 158.7 L88 160 L87.3 158.7 L86 158 L87.3 157.3 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" repeatCount="indefinite"/></path>
+<path d="M458 36 L459.4 38.6 L462 40 L459.4 41.4 L458 44 L456.6 41.4 L454 40 L456.6 38.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" repeatCount="indefinite"/></path>
+<path d="M699 73 L700.05 74.95 L702 76 L700.05 77.05 L699 79 L697.95 77.05 L696 76 L697.95 74.95 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" repeatCount="indefinite"/></path>
+<path d="M496 167 L497.4 169.6 L500 171 L497.4 172.4 L496 175 L494.6 172.4 L492 171 L494.6 169.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.5s" repeatCount="indefinite"/></path>
+<path d="M655 134 L656.4 136.6 L659 138 L656.4 139.4 L655 142 L653.6 139.4 L651 138 L653.6 136.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.1s" repeatCount="indefinite"/></path>
+<path d="M265 56 L266.4 58.6 L269 60 L266.4 61.4 L265 64 L263.6 61.4 L261 60 L263.6 58.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.7s" repeatCount="indefinite"/></path>
+<path d="M570 165 L570.7 166.3 L572 167 L570.7 167.7 L570 169 L569.3 167.7 L568 167 L569.3 166.3 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.7s" repeatCount="indefinite"/></path>
+<path d="M393 141 L393.7 142.3 L395 143 L393.7 143.7 L393 145 L392.3 143.7 L391 143 L392.3 142.3 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.4s" repeatCount="indefinite"/></path>
+<path d="M500 49 L501.05 50.95 L503 52 L501.05 53.05 L500 55 L498.95 53.05 L497 52 L498.95 50.95 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="1.9s" repeatCount="indefinite"/></path>
+<path d="M550 102 L551.4 104.6 L554 106 L551.4 107.4 L550 110 L548.6 107.4 L546 106 L548.6 104.6 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" repeatCount="indefinite"/></path>
+<path d="M715 50 L715.7 51.3 L717 52 L715.7 52.7 L715 54 L714.3 52.7 L713 52 L714.3 51.3 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.3s" repeatCount="indefinite"/></path>
+<path d="M210 175 L210.7 176.3 L212 177 L210.7 177.7 L210 179 L209.3 177.7 L208 177 L209.3 176.3 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.2s" repeatCount="indefinite"/></path>
+<path d="M439 41 L439.7 42.3 L441 43 L439.7 43.7 L439 45 L438.3 43.7 L437 43 L438.3 42.3 Z" fill="#fff"><animate attributeName="opacity" values="0.25;1;0.25" dur="2.8s" repeatCount="indefinite"/></path>
+
+<g transform="translate(118 62)"><path d="M26 -34 A40 40 0 1 0 26 34 A32 32 0 1 1 26 -34 Z" fill="#fdf6d8"/><circle cx="-8" cy="-6" r="3" fill="#241b52"/><path d="M-16 8 Q -8 13 0 8" stroke="#241b52" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="2" cy="4" rx="5" ry="3" fill="#f5a9c0" opacity="0.85"/></g>
+<text x="430" y="102" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#ffffff" letter-spacing="3">mini_jarvis</text>
+<text x="430" y="132" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-style="italic" fill="#e6defc">voice, gestures, tiny assistant</text>
+</svg>
