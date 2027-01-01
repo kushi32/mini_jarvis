@@ -65,3 +65,11 @@ need a typed yes. unknown commands do nothing instead of guessing.
   good light. the log shows exactly where it fails.
 
 </details>
+
+## controls
+
+- hold an open palm up to the camera to wake jarvis
+- say or type a command, for example `study mode` or `play music`
+- type `report` to see the real success rate from the command log
+- destructive actions ask for a typed `yes` before they run
+- type `quit` to exit
